@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Cozy Lofi Cafe ☕️</title>
+    <style>
+        body {
+            margin: 0;
+            /* นำภาพ GIF ที่คุณเลือกมาใส่เป็นพื้นหลัง */
+            background-image: url('https://media.giphy.com/media/VFHa3Kg39gFLVbinN1/giphy.gif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+        }
+
+        .cafe-card {
+            background: rgba(0, 0, 0, 0.6); /* ทำให้พื้นหลังโปร่งแสงขึ้นเพื่อให้เห็นภาพ GIF */
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(8px); /* ทำให้พื้นหลังเบลอสวยๆ */
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        h1 { margin-bottom: 10px; }
+        .controls { margin-top: 20px; }
+        
+        button {
+            background: #e6b89c;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+        
+        button:hover { background: #d4a373; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <div class="cafe-card">
+        <h1>☕️ Cozy Lofi Cafe</h1>
+        <p>เปิดทิ้งไว้แล้วทำงานอย่างมีความสุขนะ...</p>
+        
+        <audio id="myAudio" loop>
+            <source src="my-music.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="controls">
+            <button onclick="togglePlay()" id="playBtn">▶️ เล่นเพลงพักใจ</button>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById("myAudio");
+        const btn = document.getElementById("playBtn");
+
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play();
+                btn.textContent = "⏸ หยุดพัก";
+            } else {
+                audio.pause();
+                btn.textContent = "▶️ เล่นเพลงพักใจ";
+            }
+        }
+    </script>
+</body>
+</html>
